@@ -712,6 +712,7 @@ def guardar_aprovisonamiento(request):
 
             LogAprovisionamiento.objects.create(
                 aprovisionamiento=aprovisionamiento,
+# sourcery skip: swap-if-expression
                 accion='crear' if not aprovisionamiento_id else 'actualizar',
                 descripcion=descripcion_log,
                 usuario=request.user.username,
@@ -2046,6 +2047,7 @@ def obtener_aprovisionamiento(request, aprovisionamiento_id):
 
 
 def _mapear_grupo_articulo(texto_grupo, texto_linea, descripcion):
+    # sourcery skip: assign-if-exp, reintroduce-else
     """
     Deduce el grupo del catálogo Microsip a partir del texto de GRUPO/LÍNEA
     del archivo de lotes. Si no se reconoce, se deja como 'componente'.
